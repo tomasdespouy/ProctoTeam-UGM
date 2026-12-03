@@ -1,6 +1,6 @@
 """
 Genera las guias rapidas tamano carta (docente y estudiante) de ProctoTeam UGM.
-Salida en manuales/: guia-carta-<rol>.html / .png (2550x3300, 300 dpi) / .pdf
+Salida en manuales/: guia-carta-<rol>.html / .jpg (2550x3300, 300 dpi, <1 MB) / .pdf
 Requiere: Pillow, playwright (usa Microsoft Edge instalado: channel="msedge").
 """
 import base64, io, os
@@ -194,7 +194,10 @@ def main():
             pg.goto("file:///" + hp.replace("\\", "/"))
             pg.wait_for_load_state("networkidle")
             pg.evaluate("document.fonts.ready")
-            pg.screenshot(path=os.path.join(OUT, f"guia-carta-{name}.png"), full_page=False)
+            # JPEG calidad 88 sin submuestreo de color: ~850 KB a 2550x3300 (300 dpi), texto nitido.
+            shot = Image.open(io.BytesIO(pg.screenshot(full_page=False))).convert("RGB")
+            shot.save(os.path.join(OUT, f"guia-carta-{name}.jpg"), "JPEG", quality=88,
+                      optimize=True, progressive=True, subsampling=0, dpi=(300, 300))
             pg.pdf(path=os.path.join(OUT, f"guia-carta-{name}.pdf"), width="8.5in", height="11in", print_background=True)
             pg.close()
             print("ok", name)
