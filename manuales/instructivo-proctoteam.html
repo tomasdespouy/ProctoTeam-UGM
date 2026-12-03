@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo ProctoTeam UGM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday institucional: claro, directo, para docentes y estudiantes
+   IDEA un plano de líneas de metro: dos líneas (Docente / Estudiante) que corren en paralelo y se cruzan en el código
+   PICTURE la ruta completa de un examen: 7 estaciones del estudiante, el docente acompañando con un tramo "Monitor en vivo"
+   COLOUR blanco, navy UGM #1A1D47, cyan de marca #00BBFF, rojo alerta #EF4444; noche #0F1230
+   TYPE Space Grotesk (marca) + Inter
+   LAYOUT laptop: título arriba, ruta a todo el ancho en 7 columnas; teléfono: la ruta se transpone a filas, docente a la izquierda */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1230);--ink:light-dark(#1e2242,#eef1fb);--soft:light-dark(#5b6374,#a9b3cc);--navy:#1a1d47;--cyan:#00bbff;--crit:#ef4444;--card:light-dark(#f3f6fc,#181c45);--line:light-dark(#e2e6f0,#2a3068);--doc:light-dark(#1a1d47,#9fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:18px;text-wrap:balance}
+h3{font-size:18px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.top p{color:#c9d3ef;max-width:52ch;margin-top:12px}
+.brand{font:700 20px "Space Grotesk",sans-serif;color:#fff}.brand b{color:var(--cyan)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#c9d3ef}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:28px;height:6px;border-radius:3px;display:inline-block}
+/* ruta */
+.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto auto;gap:22px 14px;padding-top:8px}
+.route::before,.route::after{content:"";position:absolute;left:0;right:0;height:6px;border-radius:3px;z-index:0}
+.route::before{top:32px;background:var(--doc)}
+.route::after{top:var(--sy,300px);background:var(--cyan)}
+.st{position:relative;z-index:1;grid-column:var(--s)}
+.doc{grid-row:1}.stu{grid-row:2}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;border:5px solid var(--bg);margin:7px 0 10px}
+.doc .dot{background:var(--doc);color:var(--bg)}
+.stu .dot{background:var(--cyan);color:#06222e}
+.st h3{margin-bottom:4px}
+.st p{font-size:14px;color:var(--soft)}
+.st .who{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:4px}
+.span ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.ticket{display:inline-block;margin-top:8px;padding:6px 12px;border:2px dashed var(--cyan);border-radius:8px;font:700 20px "Space Grotesk",sans-serif;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+.warn{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--crit)}
+@media(max-width:900px){
+ .route{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:repeat(7,auto);gap:10px 18px}
+ .route::before,.route::after{display:none}
+ .doc{grid-column:1;grid-row:var(--s);border-left:6px solid var(--doc);padding-left:12px}
+ .stu{grid-column:2;grid-row:var(--s);border-left:6px solid var(--cyan);padding-left:12px}
+ .dot{width:32px;height:32px;border-width:0;font-size:14px;margin:0 0 6px}
+ .lanehead{display:block!important}
+}
+.lanehead{display:none;font:700 15px "Space Grotesk",sans-serif;margin-bottom:6px}
+/* secciones */
+.alt{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px}
+.check{list-style:none;margin:0;padding:0}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";width:20px;height:20px;margin-top:2px;border-radius:5px;border:2px solid var(--cyan)}
+.check.bad li::before{border-color:var(--crit);background:linear-gradient(45deg,transparent 44%,var(--crit) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--crit) 44% 56%,transparent 56%)}
+.check b{display:block}
+.check span{font-size:14px;color:var(--soft)}
+.note{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px}
+.note b{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;width:34%}
+/* video */
+.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 48px;align-items:start}
+.screen{aspect-ratio:16/9;border-radius:14px;background:var(--navy);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.screen .play{width:72px;height:72px;border-radius:50%;background:var(--cyan);display:grid;place-items:center}
+.screen .play::after{content:"";border-left:22px solid #06222e;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.screen .bar{position:absolute;left:16px;right:16px;bottom:16px;height:6px;border-radius:3px;background:#ffffff33}
+.screen .bar i{display:block;height:100%;width:38%;border-radius:3px;background:var(--cyan)}
+.screen .cap{position:absolute;left:16px;top:14px;font-size:14px;color:#c9d3ef}
+.screen .btns{position:absolute;right:16px;top:12px;display:flex;gap:8px}
+.screen .btns span{font-size:13px;padding:4px 10px;border-radius:6px;background:#ffffff22}
+.board{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.board time{font:700 17px "Space Grotesk",sans-serif;color:var(--cyan);white-space:nowrap}
+.board span{font-size:14px;color:var(--soft);display:block}
+.facts{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.facts div{background:var(--card);border-radius:10px;padding:12px 14px}
+.alt .facts div{background:var(--bg)}
+.facts b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.facts span{font-size:13px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.vid{grid-template-columns:minmax(0,1fr)}td:first-child{width:40%}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <div class="brand">Procto<b>Team</b> · UGM</div>
+   <h1 style="margin-top:14px">Cómo rendir y supervisar un examen</h1>
+   <p>El recorrido completo de una evaluación supervisada, para el docente que la crea y el estudiante que la rinde.</p>
+  </div>
+  <div class="legend"><span><i style="background:#9fb0ff"></i>Docente</span><span><i style="background:var(--cyan)"></i>Estudiante</span></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <div class="route" id="route">
+   <div class="st doc" style="--s:1"><div class="lanehead">Docente</div><div class="dot">D1</div><h3>Inicia sesión y crea la sala</h3><p>“Iniciar sesión con UGM”. Completa título, asignatura, sección y duración.</p></div>
+   <div class="st doc" style="--s:2"><div class="dot">D2</div><h3>Comparte el código</h3><p>6 caracteres, visibles en el Monitor en vivo.</p><span class="ticket">AB12CD</span></div>
+   <div class="st doc" style="--s:3/7"><div class="dot">D3</div><h3>Monitorea en vivo</h3>
+    <div class="span"><b>Mientras los estudiantes avanzan</b><ul><li>Grilla con cámara y pantalla de cada alumno</li><li>Panel de alertas con foto de evidencia</li><li>Enviar mensaje o retirar a un estudiante</li></ul></div></div>
+   <div class="st doc" style="--s:7"><div class="dot">D4</div><h3>Finaliza el examen</h3><p>Exporta alertas a CSV y revísalas luego en Histórico.</p></div>
+
+   <div class="st stu" style="--s:1"><div class="lanehead">Estudiante</div><div class="dot">1</div><h3>Inicia sesión con UGM</h3><p>Correo y clave institucional (Microsoft).</p></div>
+   <div class="st stu" style="--s:2"><div class="dot">2</div><h3>Únete con el código</h3><p>“Unirse a un examen” y escribe el código del docente.</p></div>
+   <div class="st stu" style="--s:3"><div class="dot">3</div><h3>Acepta la declaración</h3><p>Rendir solo, sin ayuda ni teléfono, con cámara y pantalla activas.</p></div>
+   <div class="st stu" style="--s:4"><div class="dot">4</div><h3>Muestra tu carnet</h3><p>Junto a tu rostro, sin reflejos. Confirma el nombre leído.</p></div>
+   <div class="st stu" style="--s:5"><div class="dot">5</div><h3>Comparte cámara y pantalla</h3><p>Elige <b>toda la pantalla</b>. Se activa pantalla completa.</p></div>
+   <div class="st stu" style="--s:6"><div class="dot">6</div><h3>Rinde en Blackboard</h3><p>Se abre en otra pestaña.<span class="warn">No cierres ProctoTeam</span></p></div>
+   <div class="st stu" style="--s:7"><div class="dot">7</div><h3>Finaliza el monitoreo</h3><p>Primero envía en Blackboard, luego “Terminé mi examen”.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2>Antes de empezar, ten listo</h2>
+   <ul class="check">
+    <li><div><b>Computador con cámara web</b><span>Notebook o PC con conexión estable. El celular no se recomienda.</span></div></li>
+    <li><div><b>Chrome o Edge actualizado</b><span>Necesario para compartir cámara, pantalla y usar pantalla completa.</span></div></li>
+    <li><div><b>Cuenta institucional UGM</b><span>Los docentes necesitan que un administrador les asigne el rol.</span></div></li>
+    <li><div><b>Cédula o carnet</b><span>Con el nombre legible, para la verificación de identidad.</span></div></li>
+    <li><div><b>Lugar privado e iluminado</b><span>Solo tú en la sala. Cierra Zoom, Teams y otras apps que usen la cámara.</span></div></li>
+   </ul>
+  </div>
+  <div>
+   <h2>Durante el examen, esto genera alerta</h2>
+   <ul class="check bad">
+    <li><div><b>Salir de pantalla completa</b><span>Vuelve de inmediato con F11.</span></div></li>
+    <li><div><b>Cambiar de pestaña o minimizar</b><span>Salvo la pestaña de Blackboard del examen.</span></div></li>
+    <li><div><b>Que no se vea tu rostro</b><span>Mantente frente a la cámara.</span></div></li>
+    <li><div><b>Que aparezca otra persona</b><span>La IA lo detecta cada pocos segundos.</span></div></li>
+   </ul>
+   <p class="note"><b>¿Necesitas algo?</b> Usa el botón “Ayuda” abajo a la izquierda. El docente lo recibe al instante y puede responderte con un mensaje.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Si algo falla</h2>
+  <table>
+   <thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead>
+   <tbody>
+    <tr><td>“Permiso denegado” en cámara o pantalla</td><td>Permite el acceso en el ícono del candado de la barra de direcciones y pulsa “Reintentar”.</td></tr>
+    <tr><td>La cámara aparece ocupada</td><td>Cierra Zoom, Teams u otras pestañas que la usen y vuelve a intentar.</td></tr>
+    <tr><td>No se pudo leer el carnet</td><td>Mejora la luz, evita reflejos, acércalo y pulsa “Volver a tomar”.</td></tr>
+    <tr><td>Se cortó la conexión</td><td>El sistema reconecta solo. No cierres la ventana de monitoreo.</td></tr>
+    <tr><td>“Sesión interrumpida”</td><td>El docente te retiró o cerró el examen; no es posible reingresar. Contacta a tu docente.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Propuesta: video de bienvenida al entrar</h2>
+  <div class="vid">
+   <div>
+    <div class="screen" role="img" aria-label="Maqueta del reproductor de video de bienvenida">
+     <span class="cap">Antes de tu primer examen · 1:30</span>
+     <span class="btns"><span>Ver después</span><span>Saltar</span></span>
+     <div class="play"></div>
+     <div class="bar"><i></i></div>
+    </div>
+    <div class="facts">
+     <div><b>90 s</b><span>duración máxima</span></div>
+     <div><b>1.ª vez</b><span>se muestra solo en el primer ingreso al portal</span></div>
+     <div><b>Siempre</b><span>disponible después desde “Ayuda”</span></div>
+    </div>
+   </div>
+   <ol class="board">
+    <li><time>0:00</time><div><b>Qué es ProctoTeam</b><span>Supervisión con cámara y pantalla; tu examen sigue en Blackboard.</span></div></li>
+    <li><time>0:10</time><div><b>Qué necesitas</b><span>Computador, Chrome o Edge, carnet y el código del docente.</span></div></li>
+    <li><time>0:25</time><div><b>Unirse y verificar identidad</b><span>Código, declaración y foto del carnet junto al rostro.</span></div></li>
+    <li><time>0:45</time><div><b>Compartir toda la pantalla</b><span>Grabación real del selector de Chrome eligiendo “Pantalla completa”.</span></div></li>
+    <li><time>1:00</time><div><b>Las 4 reglas</b><span>Pantalla completa, no cambiar de pestaña, rostro visible, solo tú.</span></div></li>
+    <li><time>1:15</time><div><b>Cómo terminar</b><span>Enviar en Blackboard y luego “Terminé mi examen”.</span></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">ProctoTeam · Universidad Gabriela Mistral · Instructivo de uso, diciembre 2026. Manuales completos por rol en la carpeta de manuales.</div></footer>
+
+<script>
+{
+ const r=document.getElementById('route');
+ const place=()=>{const s=r.querySelector('.stu .dot');if(!s)return;const top=s.getBoundingClientRect().top-r.getBoundingClientRect().top+s.offsetHeight/2-3;r.style.setProperty('--sy',top+'px')};
+ const ro=new ResizeObserver(place);ro.observe(r);place();
+ if(document.fonts)document.fonts.ready.then(place);
+}
+</script>
+</body>
+</html>
